@@ -4,12 +4,7 @@ import com.arely.dosisruido.dsp.BlockLevel
 import kotlin.math.log10
 import kotlin.math.pow
 
-/**
- * Convierte dBFS en dB SPL. PROVISIONAL: se supone que 0 dBFS equivale a 120 dB SPL en todos
- * los teléfonos. No es cierto: cada modelo difiere, y justamente eso lo corrigen los perfiles
- * por grupo de micrófono (experimento de calibración, incremento 2). Hasta entonces, las cifras
- * de la app se muestran como "sin calibrar".
- */
+/** Convierte dBFS en dB SPL. PROVISIONAL: se supone que 0 dBFS equivale a 120 dB SPL en todos los teléfonos. */
 const val NOMINAL_FULL_SCALE_SPL_DB = 120.0
 
 /** Piso de ruido típico de un micrófono de teléfono: por debajo, el número no significa nada. PROVISIONAL. */

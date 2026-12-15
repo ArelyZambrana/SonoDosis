@@ -14,11 +14,7 @@ import com.google.android.material.color.MaterialColors
 import kotlin.math.ceil
 import kotlin.math.max
 
-/**
- * Gráfico de la jornada por minuto, dibujado a mano para no sumar una librería. Dos modos:
- * [Mode.LEVEL] barras de nivel con la línea del criterio (85 dB(A)) y [Mode.DOSE] dosis acumulada con las
- * líneas del 50 % y el 100 %. Los minutos mayormente en bolsillo se dibujan más claros.
- */
+/** Gráfico de la jornada por minuto, dibujado a mano para no sumar una librería. */
 class TimelineChartView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
     enum class Mode { LEVEL, DOSE }
@@ -64,7 +60,6 @@ class TimelineChartView @JvmOverloads constructor(context: Context, attrs: Attri
         val plotW = right - left
         val plotH = bottom - top
 
-        // Escala vertical
         val (yMin, yMax, ticks) = when (mode) {
             Mode.LEVEL -> {
                 val top10 = ceil(max(100.0, points.maxOf { it.maxDb } + 1) / 10) * 10

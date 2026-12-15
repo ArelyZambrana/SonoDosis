@@ -11,8 +11,7 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- Solo para enviar resúmenes de jornada al servidor, y solo si la persona se registró. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Para ver las redes del celular y llegar al servidor de la red local por el WiFi (ver net/RedLocal.kt).
-         Es un permiso normal: no muestra ningún aviso a la persona. -->
+    <!-- Para ver las redes del celular y llegar al servidor de la red local por el WiFi (ver net/RedLocal.kt). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Sin copias de seguridad: los datos de exposición de un trabajador no deben salir del teléfono sin su decisión. -->

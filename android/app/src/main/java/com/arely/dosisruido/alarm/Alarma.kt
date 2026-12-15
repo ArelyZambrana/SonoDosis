@@ -7,10 +7,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationManagerCompat
 import com.arely.dosisruido.service.AlertNotifier
 
-/**
- * Punto único de la alarma de dosis en toda la app. Lo usan el servicio de medición (avisos reales) y el botón
- * «Probar alerta»: por eso suenan exactamente igual. Puede llamarse desde cualquier hilo; la alarma corre en el principal.
- */
+/** Punto único de la alarma de dosis en toda la app. */
 object Alarma {
     fun interface Listener {
         fun onChange(state: AlarmState)

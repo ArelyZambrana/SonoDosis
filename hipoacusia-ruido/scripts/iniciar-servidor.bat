@@ -1,8 +1,7 @@
 @echo off
 chcp 65001 >nul
 title SonoDosis - servidor
-rem Enciende el servidor (puerto 8000) y el panel web (puerto 4200). NO borra la base de datos:
-rem solo agrega los datos de demostración que falten. Para apagar: cerrar las dos ventanas.
+rem Enciende el servidor (puerto 8000) y el panel web (puerto 4200).
 cd /d "%~dp0..\backend"
 if not exist C:\Temp mkdir C:\Temp
 set DATABASE_URL=sqlite:///C:/Temp/demo.db

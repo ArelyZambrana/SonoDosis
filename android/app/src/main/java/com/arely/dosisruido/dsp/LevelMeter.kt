@@ -4,10 +4,6 @@ import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.roundToInt
 
-/**
- * Nivel de un bloque de audio, en dB respecto a escala completa (dBFS), ponderado A.
- * Un seno de amplitud 1,0 (escala completa) da −3,01 dBFS.
- */
 data class BlockLevel(
     val laeqDbfs: Double,
     val peakDbfs: Double, // pico sin ponderar
@@ -15,10 +11,7 @@ data class BlockLevel(
     val durationS: Double,
 )
 
-/**
- * Convierte la señal del micrófono en niveles por bloque (por defecto 1 s, RF01).
- * No guarda audio: cada muestra se procesa y se descarta (RNF02).
- */
+/** Convierte la señal del micrófono en niveles por bloque (por defecto 1 s, RF01). */
 class LevelMeter(private val sampleRate: Int, blockSeconds: Double = 1.0) {
     private val filter = AWeightingFilter(sampleRate.toDouble())
     private val blockSize = (sampleRate * blockSeconds).roundToInt()

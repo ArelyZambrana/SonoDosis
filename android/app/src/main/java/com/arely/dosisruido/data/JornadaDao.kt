@@ -25,10 +25,7 @@ interface JornadaDao {
     @Query("UPDATE jornada SET sincronizada = 1 WHERE clientUuid IN (:ids)")
     fun marcarSincronizadas(ids: List<String>)
 
-    /**
-     * Tras pedir el borrado en el servidor: todo lo que hay en el teléfono pasa a "ya procesado" para que
-     * ninguna jornada vieja se reenvíe sola si la persona vuelve a registrarse.
-     */
+    /** Tras borrar en el servidor, marca lo local como ya procesado. */
     @Query("UPDATE jornada SET sincronizada = 1")
     fun marcarTodasSincronizadas()
 

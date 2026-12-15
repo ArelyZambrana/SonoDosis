@@ -1,12 +1,4 @@
-"""Panel de organizaciones (sindicatos / empresas), RF08.
-
-Dos niveles de información, según lo que cada persona aceptó:
-
-- Estadísticas de GRUPO (general, por puesto, por turno): incluyen a todos los trabajadores de la organización y
-  solo se publican con un mínimo de personas (k-anonimato), sin nombres ni dosis individuales.
-- Lista INDIVIDUAL (nombre, puesto, turno, riesgo, jornadas): solo de quienes aceptaron expresamente compartirla
-  y mientras no retiren ese consentimiento.
-"""
+"""Panel de organizaciones (sindicatos / empresas), RF08."""
 
 import csv
 import io
@@ -92,11 +84,7 @@ def _n_comparten(db: Session, org_id: int) -> int:
 
 
 def _lista_oculta(db: Session, org: Organizacion) -> bool:
-    """La lista individual solo se muestra si comparten al menos `min_group_size` personas.
-
-    Con muy pocas fichas visibles, una sola persona (o dos) quedaría expuesta con nombre en una organización que
-    todavía no alcanza el mínimo de anonimato que se exige a los reportes de grupo. No es la solución completa
-    contra la inferencia por resta (ver docs/01-arquitectura.md, sección 4.0)."""
+    """La lista individual solo se muestra si comparten al menos `min_group_size` personas."""
     return _n_comparten(db, org.id) < org.min_group_size
 
 
@@ -117,9 +105,7 @@ def _alertas_por_jornada(db: Session, jornada_ids: list[int]) -> dict[int, list[
 
 
 def _filas_individuales(db: Session, org_id: int, desde: date | None, hasta: date | None) -> list[dict]:
-    """Una fila por trabajador que aceptó compartir. Quien no aceptó no aparece, ni siquiera sin nombre.
-
-    Quien llama debe comprobar antes `_lista_oculta`."""
+    """Una fila por trabajador que aceptó compartir. Quien no aceptó no aparece, ni siquiera sin nombre."""
     pares = _jornadas(db, org_id, desde, hasta)
     q = select(Trabajador).where(Trabajador.organizacion_id == org_id, Trabajador.comparte_con_organizacion.is_(True))
     trabajadores = list(db.scalars(q))
@@ -265,7 +251,6 @@ def detalle_trabajador(
     org = _org(db, user, org_id)
     w = db.get(Trabajador, trabajador_id)
     # Mismo 404 si no existe, es de otra organización o no aceptó compartir: no se revela cuál de los tres es.
-    # Tampoco se abre la ficha si la lista está oculta por no alcanzar el mínimo de personas que comparten.
     if w is None or w.organizacion_id != org_id or not w.comparte_con_organizacion or _lista_oculta(db, org):
         raise HTTPException(404, "Trabajador no disponible")
     suyas = [j for j, t in _jornadas(db, org_id, desde, hasta) if t.id == w.id]

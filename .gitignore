@@ -1,4 +1,3 @@
-# Bases de datos y sus copias
 *.db
 *.db-journal
 *.db-wal
@@ -9,7 +8,6 @@
 *.bak
 *.bak-*
 
-# Secretos y claves
 .env
 .env.*
 *.pem
@@ -20,7 +18,6 @@
 secrets.*
 local.properties
 
-# Dependencias y compilados
 node_modules/
 build/
 .gradle/
@@ -31,7 +28,6 @@ out-tsc/
 *.apk
 *.aab
 
-# Entornos virtuales y cachés de Python
 .venv/
 venv/
 env/
@@ -39,19 +35,15 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Editores y herramientas locales
 .idea/
 *.iml
 .vscode/
 .claude/
 
-# Sistema operativo
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Registros
 *.log
 
-# Informe en Word (versión vieja)
 hipoacusia-ruido/docs/*.docx

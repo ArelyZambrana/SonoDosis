@@ -74,8 +74,7 @@ def test_restaurar_no_borra_un_real_con_alias_de_demo(client, db_session):
 
 
 def test_demo_solo_dos_con_nombre_y_riesgos_fijos(db_session):
-    """Estado que se muestra en la defensa: solo Chofer 01 (ALTO), 02 (MEDIO), 03 y 04 salen con nombre
-    (el quinto es un celular real); los otros 11 no aceptan mostrarlo pero siguen contando en el reporte de grupo."""
+    """Estado que se muestra en la defensa"""
     from app.domain.risk import classify_worker
     from app.routers.organizaciones import _summary
 

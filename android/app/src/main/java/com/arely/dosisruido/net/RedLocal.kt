@@ -8,15 +8,6 @@ import java.net.HttpURLConnection
 import java.net.Inet4Address
 import java.net.URL
 
-/**
- * Por qué existe: en un celular real (Xiaomi, HyperOS) el navegador llegaba al servidor de la laptop por WiFi,
- * pero la app no: Android mandaba las conexiones de la app por la red "por defecto", que puede ser la de datos
- * móviles (por ejemplo si el celular cree que ese WiFi no tiene internet, o con la "aceleración" de red de
- * Xiaomi). Por datos móviles una dirección 192.168.x.x no existe y la conexión termina por tiempo agotado.
- *
- * Arreglo: si la dirección del servidor es de red local (10.x, 172.16–31.x, 192.168.x), la conexión se abre por
- * la red WiFi (o cable, o VPN) que tiene esa subred. Si el celular ya usa esa red por defecto, no cambia nada.
- */
 object RedLocal {
 
     /** Lo que importa de cada red del celular para elegir. `direcciones`: IPv4 propia y largo de prefijo. */
@@ -24,13 +15,7 @@ object RedLocal {
 
     enum class Tipo { WIFI_O_CABLE, VPN, OTRA }
 
-    /**
-     * Red a usar para llegar a [host], o `null` para dejar que Android elija (la red por defecto):
-     * 1. si [host] no es una IPv4 privada, `null`;
-     * 2. la red WiFi, cable o VPN que tenga [host] dentro de su subred;
-     * 3. si ninguna la tiene (por ejemplo el emulador, que llega a la laptop por su propia red), la primera red
-     *    WiFi o cable, salvo que haya una VPN activa: esa puede ser la que llega, y se deja elegir a Android.
-     */
+    /** Red a usar para llegar a [host], o `null` para dejar que Android elija (la red por defecto) */
     fun <T> elegir(host: String, redes: List<Candidata<T>>): T? {
         val destino = ipv4(host) ?: return null
         if (!esPrivada(destino)) return null

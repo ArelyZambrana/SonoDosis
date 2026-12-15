@@ -5,14 +5,7 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/**
- * Tono de 1 kHz a un nivel dB(A) elegido, para probar alertas y pantalla sin ruido real (el emulador
- * no entrega audio útil). A 1 kHz la ponderación A vale 0 dB, así que el nivel que mide la app es
- * exactamente el pedido, suponiendo que 0 dBFS = [fullScaleSplDb] dB SPL (el supuesto provisional).
- *
- * SOLO para compilaciones de depuración: una fuente simulada en producción podría confundirse con una
- * medición. Las jornadas simuladas no se guardan ni se envían.
- */
+/** Tono de 1 kHz a un nivel dB(A) elegido, para probar alertas y pantalla sin ruido real (el emulador no entrega audio útil). */
 class SimulatedTone(private val targetDba: Double, private val sampleRate: Int, fullScaleSplDb: Double) {
     private val amplitude = sqrt(2.0) * 10.0.pow((targetDba - fullScaleSplDb) / 20.0) // pico, relativo a 1,0
     private var n = 0L

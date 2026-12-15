@@ -24,10 +24,7 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         @Volatile private var instance: AppDatabase? = null
 
-        /**
-         * Un solo hilo para todo acceso a la base: no se bloquea el hilo principal ni el de captura,
-         * y los guardados de una jornada quedan en el orden en que se pidieron.
-         */
+        /** Un solo hilo para todo acceso a la base */
         val io = Executors.newSingleThreadExecutor { r -> Thread(r, "db-io") }
 
         fun get(context: Context): AppDatabase = instance ?: synchronized(this) {

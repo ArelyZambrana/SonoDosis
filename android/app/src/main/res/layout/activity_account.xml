@@ -24,7 +24,6 @@
             android:text="@string/cuenta_privacidad"
             android:textAppearance="?attr/textAppearanceBodyMedium" />
 
-        <!-- Sin registrar -->
         <LinearLayout
             android:id="@+id/panelRegister"
             android:layout_width="match_parent"
@@ -134,7 +133,6 @@
                 android:text="@string/registrar_y_enviar" />
         </LinearLayout>
 
-        <!-- Registrado -->
         <LinearLayout
             android:id="@+id/panelAccount"
             android:layout_width="match_parent"

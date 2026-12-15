@@ -7,11 +7,7 @@ import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
 
-/**
- * Lee el micrófono en bloques cortos (informe, módulo "Captura"). Prefiere la fuente
- * UNPROCESSED (sin control automático de ganancia) cuando el teléfono la ofrece; si no, MIC.
- * El audio solo pasa por `onSamples` y se descarta: nunca se guarda ni se envía (RNF02).
- */
+/** Lee el micrófono en bloques cortos (informe, módulo "Captura"). */
 class AudioCapture(
     private val context: Context,
     private val onSamples: (ShortArray, Int) -> Unit,

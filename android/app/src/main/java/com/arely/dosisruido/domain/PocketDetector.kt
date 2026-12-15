@@ -1,18 +1,6 @@
 package com.arely.dosisruido.domain
 
-/**
- * Decide si el teléfono está en un bolsillo con el sensor de proximidad y el de luz (informe,
- * módulo "Detección de bolsillo"). En el bolsillo la tela atenúa el sonido: el nivel real es
- * mayor o igual que el medido, así que esos tramos se marcan `IN_POCKET` y ensanchan el rango.
- *
- * Criterio: bolsillo = proximidad "cerca" Y oscuridad. Cada condición sola es ambigua (la mano
- * tapando el sensor de proximidad; el teléfono boca abajo en un escritorio da oscuridad pero
- * proximidad "lejos"). Para no oscilar se usa histéresis en la luz y un tiempo de confirmación
- * al entrar y al salir. Sin sensor de proximidad no se puede decidir: nunca se afirma bolsillo.
- *
- * Los umbrales son PROVISIONALES: hay que ajustarlos con pruebas en teléfonos reales.
- * No usa Android: el reloj lo pone quien llama (milisegundos monótonos).
- */
+/** Decide si el teléfono está en un bolsillo con el sensor de proximidad y el de luz (informe, módulo "Detección de bolsillo"). */
 class PocketDetector(
     private val hasProximity: Boolean,
     private val hasLight: Boolean,

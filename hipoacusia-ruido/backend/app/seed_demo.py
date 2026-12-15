@@ -1,26 +1,4 @@
-"""Datos de DEMOSTRACIÓN para recorrer el panel sin esperar a tener mediciones reales.
-
-    python -m app.seed_demo               # carga lo que falte; nunca borra nada
-    python -m app.seed_demo --restaurar   # vuelve a dejar la organización de ejemplo como al principio
-
-Crea (si no existen): un administrador, una organización de prueba marcada como DEMO con su código de invitación,
-un usuario de esa organización, 15 trabajadores SIMULADOS (6 choferes, 6 mecánicos y 3 soldadores, en 3
-turnos) con jornadas inventadas de los últimos 14 días, y un grupo de micrófono con un modelo y un perfil de
-calibración de ejemplo. Solo 4 trabajadores aceptan mostrar su nombre ("Prueba Chofer 01", con riesgo ALTO, "Prueba Chofer 02",
-con riesgo MEDIO, y "Prueba Chofer 03" y "04"); los otros 11 no lo aceptan, pero igual cuentan en el reporte de
-grupo. El quinto nombre visible de la demostración es el celular real registrado con el alias "ArelyZam", que
-no pertenece al seed y que `--restaurar` no toca: sin él la lista de trabajadores sale oculta (mínimo 5).
-
-IMPORTANTE: todo es inventado, NO son mediciones ni personas reales (los nombres son "Prueba ..."). La organización
-queda con `es_demo = True`, y el panel y los CSV lo dicen en pantalla. Solo se ejecuta con una base SQLite local,
-para que estas claves de ejemplo nunca terminen en un servidor real. Se puede repetir sin duplicar nada.
-
-`--restaurar` sirve si la demostración se desordenó: devuelve la organización DEMO a su nombre y su código, las
-contraseñas de las cuentas de ejemplo a las de siempre, y borra y vuelve a crear SOLO los 15 trabajadores inventados
-(con fechas de los últimos 14 días). Los trabajadores registrados desde un celular y sus jornadas no se tocan.
-
-Con la app Android: regístrate con el código de invitación que imprime este script y la ocupación "chofer".
-"""
+"""Datos de DEMOSTRACIÓN para recorrer el panel sin esperar a tener mediciones reales."""
 
 import random
 import sys
@@ -124,8 +102,7 @@ def _alias_demo() -> list[str]:
 
 
 def _borrar_trabajadores_demo(db, org_id: int) -> int:
-    """Borra los trabajadores inventados y sus jornadas. Solo los que tienen la marca de demo: un celular real
-    que se registró con un alias parecido tiene otro token y no se toca."""
+    """Borra los trabajadores inventados y sus jornadas."""
     borrados = 0
     for alias in _alias_demo():
         w = db.scalar(select(Trabajador).where(
@@ -206,8 +183,7 @@ def cargar(db, restaurar: bool = False) -> None:
 
 
 def _alertas_simuladas(db, jor: Jornada) -> None:
-    """Alertas inventadas, coherentes con la dosis inventada: se llega al 50 % y al 100 % en la parte de la
-    jornada que corresponde si el ritmo fue parejo. Solo para quienes comparten (como en la app real)."""
+    """Alertas inventadas, coherentes con la dosis inventada"""
     db.flush()
     duracion = jor.fin - jor.inicio
     for umbral in (50, 100):

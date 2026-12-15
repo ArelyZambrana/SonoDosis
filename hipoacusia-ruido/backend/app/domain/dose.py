@@ -1,17 +1,4 @@
-"""Motor de dosis de ruido ocupacional.
-
-Núcleo puro (sin dependencias, sin I/O). Es la *referencia* del cálculo: la app Android
-implementa lo mismo en Kotlin y ambas se validan contra `shared/test-vectors/dose_vectors.json`.
-
-Qué es y qué NO es
-------------------
-- Es una ESTIMACIÓN de exposición hecha con un teléfono. No es una medición conforme a
-  IEC 61672 ni sustituye a un sonómetro/dosímetro certificado.
-- Toda salida lleva un rango (bajo / central / alto) y un estado explícito. Si no hay datos
-  suficientes, el resultado lo dice (`INSUFFICIENT_DATA`) en vez de inventar un número.
-- Los parámetros marcados "PROVISIONAL" son hipótesis a medir en los experimentos de
-  calibración; no son hechos confirmados.
-"""
+"""Motor de dosis de ruido ocupacional."""
 
 from __future__ import annotations
 
@@ -34,8 +21,7 @@ class Criterion:
         return self.criterion_hours / 2 ** ((level_dba - self.criterion_db) / self.exchange_db)
 
 
-# NTS-002/17 (Ministerio de Trabajo, Bolivia): 85 dB(A) en 8 h, tasa de intercambio 3 dB
-# (según el informe del proyecto, sec. 4.5). La norma no define umbral inferior en ese resumen.
+# NTS-002/17 (Ministerio de Trabajo, Bolivia): 85 dB(A) en 8 h, tasa de intercambio 3 dB (según el informe del proyecto, sec. 4.5).
 NTS_002_17 = Criterion("NTS-002/17", criterion_db=85.0, exchange_db=3.0)
 
 # Solo para comparar y para probar la lógica de umbral inferior; no es la norma del proyecto.
@@ -130,11 +116,7 @@ def evaluate(
     policy: QualityPolicy = QualityPolicy(),
     expected_duration_s: float | None = None,
 ) -> DoseResult:
-    """Acumula la dosis de `segments`.
-
-    `expected_duration_s` es la duración esperada de la jornada; si se omite, se usa la suma
-    de los tramos entregados (en ese caso solo los tramos sin medición bajan la cobertura).
-    """
+    """Acumula la dosis de `segments`."""
     total_s = sum(s.duration_s for s in segments)
     valid_s = sum(s.duration_s for s in segments if s.level_dba is not None)
     expected_s = expected_duration_s if expected_duration_s is not None else total_s

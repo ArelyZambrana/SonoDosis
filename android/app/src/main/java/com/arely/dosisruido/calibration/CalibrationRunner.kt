@@ -26,10 +26,7 @@ object CalibrationRunner {
         }
     }
 
-    /**
-     * Actualización automática, como mucho una vez al día. Solo si la persona ya se registró: sin registro
-     * la app no habla con el servidor salvo que ella pida buscar la calibración.
-     */
+    /** Actualización automática, como mucho una vez al día. */
     fun refreshIfRegisteredAndStale(context: Context) {
         val settings = SyncSettings(context)
         if (!settings.registered) return

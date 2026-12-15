@@ -49,10 +49,7 @@ class PrefsProfileStore(context: Context) : ProfileStore {
         set(v) = prefs.edit().putLong("checked_at_ms", v).apply()
 }
 
-/**
- * Descarga el perfil del modelo de este teléfono y lo guarda. Al servidor solo viajan la marca y el
- * modelo (los que ya expone Android a cualquier app): ningún dato de la persona, ni su cuenta.
- */
+/** Descarga el perfil del modelo de este teléfono y lo guarda. */
 class CalibrationRepository(
     private val api: Api,
     private val store: ProfileStore,

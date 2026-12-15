@@ -66,9 +66,7 @@ class MainActivity : AppCompatActivity() {
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { testAlerts() }
 
     private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        // Solo el micrófono es imprescindible. Si la persona niega las notificaciones se mide igual: los avisos
-        // siguen vibrando y sonando (ver AlertNotifier), solo faltan los textos en la barra.
-        // Se consulta el permiso y no el resultado: si el micrófono ya estaba concedido, no viene en el mapa.
+        // Solo el micrófono es imprescindible.
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startMeasuring(pendingSimulatedDba)
         else tvStatus.text = getString(R.string.error_permiso_microfono)
     }
@@ -92,8 +90,7 @@ class MainActivity : AppCompatActivity() {
         btn = findViewById(R.id.btnToggle)
         btn.setOnClickListener { if (running) stopMeasuring() else requestAndStart() }
         if (BuildConfig.DEBUG) {
-            // Solo versión de depuración: pulsación larga = medir un tono de 112 dB(A) en vez del micrófono
-            // (llega al 50 % a los ~28 s y al 100 % a los ~56 s), para probar los avisos sin ruido real.
+            // Solo versión de depuración
             btn.setOnLongClickListener {
                 if (!running) requestAndStart(simulatedDba = DEBUG_SIMULATED_DBA)
                 true
@@ -115,12 +112,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Demostración en vivo: lanza la alerta real del 50 % (alarma de ~5 s) y, cuando termina, la del 100 % (sigue
-     * hasta tocar «Entendido», máximo 30 s), con el mismo sonido, vibración y notificación que en una jornada. Solo
-     * llama al avisador: no toca la sesión, la dosis, la base de datos ni el servidor, así que no suma dosis ni deja
-     * nada en el historial. Si hay una jornada midiendo, la alarma también pausa esos segundos de medición.
-     */
+    /** Demostración en vivo */
     private fun testAlerts() {
         if (testStage != 0) return
         val notifier = AlertNotifier(this).also { it.ensureChannels() }
@@ -206,8 +198,7 @@ class MainActivity : AppCompatActivity() {
         parts += getString(R.string.fuente_fmt, Fmt.source(this, state.sourceName))
         tvStatus.text = parts.joinToString(" · ")
 
-        // El aviso con vibración y sonido lo da el servicio (también con la pantalla apagada); aquí solo
-        // se muestra el estado: si la pantalla se abre después de la alerta, el aviso sigue visible.
+        // El aviso con vibración y sonido lo da el servicio (también con la pantalla apagada)
         val reached = AlertTracker.highestReached(u.result.dosePct)
         tvAlert.text = if (reached == null) "" else getString(R.string.alerta_fmt, reached.toInt())
     }

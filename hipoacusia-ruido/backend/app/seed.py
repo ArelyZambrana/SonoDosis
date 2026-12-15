@@ -1,7 +1,4 @@
-"""Crea el primer administrador. Uso (la contraseña se lee del entorno, no se imprime):
-
-    ADMIN_EMAIL=correo@ejemplo.com ADMIN_PASSWORD=... python -m app.seed
-"""
+"""Crea el primer administrador."""
 
 import os
 import sys

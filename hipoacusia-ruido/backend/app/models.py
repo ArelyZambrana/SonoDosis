@@ -33,12 +33,7 @@ class UsuarioWeb(Base):
 
 
 class Trabajador(Base):
-    """Usuario de la app.
-
-    Por defecto es un seudónimo (alias): la organización solo ve estadísticas de grupo. Si la persona acepta
-    expresamente (`comparte_con_organizacion`), la organización ve su nombre, puesto, turno y el resumen de sus
-    jornadas. El nombre solo se guarda mientras haya consentimiento y se borra al retirarlo.
-    """
+    """Usuario de la app."""
 
     __tablename__ = "trabajador"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -102,11 +97,7 @@ class Jornada(Base):
 
 
 class Alerta(Base):
-    """Entidad Alerta del informe (Tabla 9): jornada, hora y umbral (50 o 100 % de la dosis diaria).
-
-    Solo se guarda de quienes aceptaron compartir sus datos con la organización, y se borra si retiran ese
-    consentimiento. Como mucho una por umbral y jornada.
-    """
+    """Entidad Alerta del informe (Tabla 9): jornada, hora y umbral (50 o 100 % de la dosis diaria)."""
 
     __tablename__ = "alerta"
     __table_args__ = (UniqueConstraint("jornada_id", "umbral"),)

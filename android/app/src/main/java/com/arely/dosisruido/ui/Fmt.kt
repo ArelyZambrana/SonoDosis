@@ -13,10 +13,7 @@ object Fmt {
         else -> ctx.getString(R.string.nivel_1d_fmt, db)
     }
 
-    /**
-     * Nombre en español de la fuente de audio. Lo guardado (historial, CSV) sigue con el nombre técnico de
-     * Android (UNPROCESSED, MIC), que es lo que sirve para comparar teléfonos; esto es solo lo que se ve.
-     */
+    /** Nombre en español de la fuente de audio. */
     fun source(ctx: Context, name: String): String = when (name) {
         "UNPROCESSED" -> ctx.getString(R.string.fuente_sin_procesar)
         "MIC" -> ctx.getString(R.string.fuente_estandar)

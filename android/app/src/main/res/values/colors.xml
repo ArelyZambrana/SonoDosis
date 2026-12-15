@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Verde grisáceo de SonoDosis (el mismo del panel web). El tono de marca #7A8B74 se usa en el logo;
-         para textos y botones se usa uno más oscuro, #56664F, para que se lea bien (contraste 6:1 sobre blanco). -->
+    <!-- Verde grisáceo de SonoDosis (el mismo del panel web). -->
     <color name="sonodosis_verde">#7A8B74</color>
     <color name="sonodosis_verde_oscuro">#56664F</color>
     <color name="sonodosis_fondo_icono">#F3F5F1</color>

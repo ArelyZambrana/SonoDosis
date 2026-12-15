@@ -21,11 +21,7 @@ interface Scheduler {
 
 data class AlarmState(val active: Boolean = false, val plan: AlarmPlan? = null)
 
-/**
- * Máquina de la alarma: arranca sonido y vibración, la apaga a los [AlarmPlan.maxMs] o cuando la persona la
- * silencia, y avisa a [AlarmGate] para que la medición no cuente ese sonido. El volumen se sube una sola vez por
- * alarma (aunque el 100 % llegue mientras suena el 50 %) y se devuelve al final. Se usa siempre desde el hilo principal.
- */
+/** Máquina de la alarma */
 class AlarmEngine(
     private val out: AlarmOutput,
     private val gate: AlarmGate,

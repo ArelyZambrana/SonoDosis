@@ -5,11 +5,7 @@ import androidx.room.PrimaryKey
 import com.arely.dosisruido.domain.MeasurementSession
 import com.arely.dosisruido.domain.Status
 
-/**
- * Resumen de una jornada guardado en el teléfono. Nunca contiene audio ni niveles segundo a
- * segundo (RNF02). Los campos coinciden con lo que acepta `POST /api/v1/sync/jornadas`, de modo
- * que la sincronización (RF07) solo tiene que enviar lo no sincronizado.
- */
+/** Resumen de una jornada guardado en el teléfono. */
 @Entity(tableName = "jornada")
 data class JornadaEntity(
     /** UUID generado al iniciar; sirve de clave local y de clave de idempotencia en el servidor. */

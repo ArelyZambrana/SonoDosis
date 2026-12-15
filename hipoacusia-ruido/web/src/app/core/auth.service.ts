@@ -62,7 +62,6 @@ export class AuthService {
     try {
       sessionStorage.setItem(KEY, JSON.stringify(s));
     } catch {
-      /* sin almacenamiento */
     }
   }
 
@@ -71,7 +70,6 @@ export class AuthService {
     try {
       sessionStorage.removeItem(KEY);
     } catch {
-      /* sin almacenamiento */
     }
   }
 

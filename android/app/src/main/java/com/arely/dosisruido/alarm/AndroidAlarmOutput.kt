@@ -14,13 +14,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.util.Log
 
-/**
- * La alarma en el teléfono. Todo va por el canal de ALARMA de Android (`USAGE_ALARM`), que suena aunque el timbre
- * esté en silencio o en vibración (el "No molestar" lo decide la persona en el sistema).
- *
- * Volumen: se sube el de alarma al máximo solo mientras suena. El valor anterior se guarda en disco antes de subirlo:
- * si la app muere con la alarma sonando, se devuelve la próxima vez que se abre.
- */
+/** La alarma en el teléfono. */
 class AndroidAlarmOutput(context: Context) : AlarmOutput {
 
     private val app = context.applicationContext

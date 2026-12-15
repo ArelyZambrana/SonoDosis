@@ -6,18 +6,6 @@ import kotlin.math.hypot
 import kotlin.math.log10
 import kotlin.math.sin
 
-/**
- * Filtro de ponderación A (IEC 61672-1) como cascada de tres biquads obtenidos de la función
- * analógica por transformada bilineal, con ganancia normalizada a 0 dB en 1 kHz.
- *
- * Polos de la ponderación A: 20,599 Hz (doble), 107,65 Hz, 737,86 Hz y 12 194 Hz (doble);
- * cuatro ceros en 0.
- *
- * Limitación conocida: la bilineal deforma la curva cerca de Nyquist. Error medido contra la curva
- * analógica a 48 kHz (ver `AWeightingFilterTest`): ≤ 0,01 dB hasta 3 kHz, 0,09 dB en 5 kHz,
- * 0,22 dB en 6,3 kHz, 0,55 dB en 8 kHz y 1,2 dB en 10 kHz; a tasas más bajas es peor. Se probó
- * pre-distorsionar los polos y sobrecorrige (+0,65 dB en 8 kHz), por eso no se usa.
- */
 class AWeightingFilter(val sampleRateHz: Double = 48_000.0) {
 
     private class Biquad(val b0: Double, val b1: Double, val b2: Double, val a1: Double, val a2: Double) {

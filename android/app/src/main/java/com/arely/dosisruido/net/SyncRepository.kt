@@ -5,12 +5,7 @@ import com.arely.dosisruido.data.JornadaDao
 
 enum class SyncError { UNREACHABLE, UNAUTHORIZED, SERVER }
 
-/**
- * Resultado de un intento de sincronización.
- * @param sent jornadas que el servidor ya tiene (nuevas o repetidas)
- * @param rejected jornadas que el servidor rechazó por sus datos; siguen pendientes y no se reintentan solas
- * @param error por qué se cortó el intento, o `null` si se procesó todo
- */
+/** Resultado de un intento de sincronización. */
 data class SyncReport(val sent: Int = 0, val rejected: Int = 0, val error: SyncError? = null, val detail: String = "")
 
 /** Resultado de pedir el borrado de la cuenta en el servidor. */
@@ -25,10 +20,7 @@ sealed interface DeleteResult {
     data class Failed(val error: SyncError, val detail: String) : DeleteResult
 }
 
-/**
- * Envía al servidor las jornadas cerradas que aún no se enviaron (RF07). Es idempotente: el
- * servidor reconoce `client_uuid`, así que un reintento tras un corte de red no duplica nada.
- */
+/** Envía al servidor las jornadas cerradas que aún no se enviaron (RF07). */
 class SyncRepository(
     private val api: Api,
     private val dao: JornadaDao,
@@ -39,11 +31,7 @@ class SyncRepository(
     private fun payload(j: com.arely.dosisruido.data.JornadaEntity) = j.toPayload(alertasDe?.invoke(j.clientUuid).orEmpty())
 
 
-    /**
-     * Pide al servidor borrar la cuenta y todas sus jornadas. Solo si lo logra (o si el servidor ya no
-     * la conocía) se marca el historial local como "ya procesado"; si falla, no cambia nada.
-     * Las jornadas del teléfono NO se borran: eso es decisión de la persona, desde el historial.
-     */
+    /** Pide al servidor borrar la cuenta y todas sus jornadas. */
     fun deleteServerData(token: String): DeleteResult = when (val r = api.deleteAccount(token)) {
         is ApiResult.Ok -> {
             dao.marcarTodasSincronizadas()

@@ -3,11 +3,7 @@ package com.arely.dosisruido.domain
 import kotlin.math.log10
 import kotlin.math.pow
 
-/**
- * Un minuto de la jornada, para el detalle y los gráficos del historial (RF06). Es un dato LOCAL: no se
- * envía al servidor (la sincronización solo manda el resumen) y se borra junto con el historial.
- * Nunca contiene audio.
- */
+/** Un minuto de la jornada, para el detalle y los gráficos del historial (RF06). */
 data class TimelinePoint(
     val minute: Int, // 0 = primer minuto de la jornada
     val laeqDb: Double, // nivel equivalente del minuto, ya con la corrección del perfil
@@ -47,10 +43,7 @@ class TimelineRecorder(private val bucketSeconds: Int = 60) {
         totalSeconds++
     }
 
-    /**
-     * Puntos desde el minuto `fromMinute`, incluido el minuto en curso (parcial). El servicio guarda desde el
-     * último minuto ya escrito: ese se reescribe porque pudo seguir llenándose.
-     */
+    /** Puntos desde el minuto `fromMinute`, incluido el minuto en curso (parcial). */
     @Synchronized
     fun pointsSince(fromMinute: Int = 0): List<TimelinePoint> =
         (fromMinute.coerceAtLeast(0) until buckets.size).map { i ->

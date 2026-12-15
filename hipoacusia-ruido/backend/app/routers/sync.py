@@ -1,7 +1,4 @@
-"""Alta de trabajadores y sincronización de jornadas desde la app (RF07).
-
-Solo llegan resúmenes por jornada: nunca audio ni niveles segundo a segundo (RNF02).
-"""
+"""Alta de trabajadores y sincronización de jornadas desde la app (RF07)."""
 
 from datetime import datetime, timezone
 from typing import Literal
@@ -40,10 +37,7 @@ class ConsentimientoIn(BaseModel):
 
 
 def _aplicar_consentimiento(w: Trabajador, comparte: bool, nombre: str | None) -> None:
-    """Un solo lugar para las reglas del consentimiento.
-
-    Compartir exige pertenecer a una organización y dar un nombre; sin consentimiento el nombre no se guarda.
-    """
+    """Un solo lugar para las reglas del consentimiento."""
     nombre = (nombre or "").strip()
     if comparte:
         if w.organizacion_id is None:
@@ -82,8 +76,7 @@ class JornadaIn(BaseModel):
     cobertura: float = Field(ge=0, le=1)
     n_bolsillo: int = Field(default=0, ge=0)
     sin_calibrar: bool = False
-    # Opcional: las alertas de 50 % y 100 % de esta jornada. La app solo las envía si la persona comparte sus
-    # datos con la organización, y el servidor además lo comprueba (si no comparte, las descarta).
+    # Opcional: las alertas de 50 % y 100 % de esta jornada.
     alertas: list[AlertaIn] = Field(default_factory=list, max_length=10)  # repetidas se guardan una vez
 
     @model_validator(mode="after")
@@ -127,11 +120,7 @@ def registrar_trabajador(body: RegistroIn, db: Session = Depends(get_db)):
 def cambiar_consentimiento(
     body: ConsentimientoIn, worker: Trabajador = Depends(current_worker), db: Session = Depends(get_db)
 ):
-    """Aceptar o retirar en cualquier momento que la organización vea el nombre y las jornadas propias.
-
-    Retirarlo borra el nombre del servidor y saca a la persona de la lista individual; sus jornadas siguen
-    contando solo en las estadísticas de grupo.
-    """
+    """Aceptar o retirar en cualquier momento que la organización vea el nombre y las jornadas propias."""
     _aplicar_consentimiento(worker, body.comparte_con_organizacion, body.nombre)
     if not worker.comparte_con_organizacion:
         borrar_alertas(db, worker.id)  # se enviaron por el consentimiento: al retirarlo, se borran
@@ -141,12 +130,7 @@ def cambiar_consentimiento(
 
 @router.delete("/trabajadores/yo")
 def borrar_mi_cuenta(worker: Trabajador = Depends(current_worker), db: Session = Depends(get_db)):
-    """Baja voluntaria: borra al trabajador y todas sus jornadas del servidor, sin posibilidad de deshacerlo.
-
-    Solo puede borrarse la cuenta dueña del token. No se deja registro de auditoría con datos de la
-    persona: la auditoría (RF08) cubre cambios de calibración, no a los trabajadores. Las copias de
-    seguridad de la base, si existen, quedan fuera de este endpoint.
-    """
+    """Baja voluntaria: borra al trabajador y todas sus jornadas del servidor, sin posibilidad de deshacerlo."""
     borrar_alertas(db, worker.id)
     borradas = db.execute(delete(Jornada).where(Jornada.trabajador_id == worker.id)).rowcount
     db.delete(worker)

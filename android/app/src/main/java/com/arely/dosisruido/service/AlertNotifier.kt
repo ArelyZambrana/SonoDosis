@@ -12,17 +12,7 @@ import com.arely.dosisruido.alarm.Alarma
 import com.arely.dosisruido.alarm.AlarmReceiver
 import com.arely.dosisruido.ui.MainActivity
 
-/**
- * Avisos de dosis al 50 % y al 100 % (informe, RF05): alarma (sonido + vibración, ver [Alarma]) y notificación
- * arriba de la pantalla con su recomendación y el botón «Entendido».
- *
- * El sonido y la vibración los da la app, por el canal de alarma de Android, no el canal de notificación: así
- * suenan con el teléfono en el bolsillo, en silencio o en vibración, y aunque la persona haya negado el permiso de
- * notificaciones. Por eso los canales de notificación no llevan sonido ni vibración propios (sonaría doble).
- * No se salta el "No molestar": eso lo decide la persona en el sistema.
- *
- * Un aviso no es una medición certificada: el texto lo dice ("estimación").
- */
+/** Avisos de dosis al 50 % y al 100 % (informe, RF05) */
 class AlertNotifier(context: Context) {
 
     private val app = context.applicationContext

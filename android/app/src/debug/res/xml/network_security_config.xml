@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!--
-      SOLO en la versión de pruebas (debug): permite HTTP sin cifrar para usar el servidor de la laptop por WiFi
-      (su IP cambia según la red, y este archivo no admite rangos de IP). La app misma limita HTTP a direcciones
-      de red local: 10.x, 172.16-31.x, 192.168.x y localhost (ver net/ServerUrl.kt). La versión final no tiene
-      este archivo y exige HTTPS.
-    -->
+    <!-- SOLO en la versión de pruebas (debug) -->
     <base-config cleartextTrafficPermitted="true" />
 </network-security-config>

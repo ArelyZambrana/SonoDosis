@@ -32,10 +32,7 @@ import com.arely.dosisruido.net.Signup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
-/**
- * Registro opcional y envío de jornadas al servidor (RF07). Mientras la persona no se registre,
- * nada sale del teléfono. Se envían solo resúmenes de jornada, nunca audio.
- */
+/** Registro opcional y envío de jornadas al servidor (RF07). */
 class AccountActivity : AppCompatActivity() {
 
     private lateinit var settings: SyncSettings
@@ -173,10 +170,7 @@ class AccountActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Cambiar la dirección del servidor sin recompilar y sin volver a registrarse: el token de la cuenta sigue valiendo
-     * mientras sea el mismo servidor (la misma base de datos), aunque cambie su IP al cambiar de red.
-     */
+    /** Cambiar la dirección del servidor sin recompilar y sin volver a registrarse */
     private fun askServer() {
         val input = android.widget.EditText(this).apply {
             setText(settings.serverUrl)

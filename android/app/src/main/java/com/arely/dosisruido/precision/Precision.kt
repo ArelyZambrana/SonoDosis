@@ -10,12 +10,7 @@ import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToLong
 
-/**
- * Prueba de precisión: comparar lo que mide la app con un sonómetro, punto por punto, para validar (RNF01) y
- * para calcular el perfil de calibración. Sin dependencias de Android, para poder probarlo en la JVM.
- *
- * Nada de esto se envía al servidor: se guarda en el teléfono y la persona lo exporta a CSV si quiere.
- */
+/** Prueba de precisión */
 data class PrecisionRecord(
     val timeMs: Long,
     /** "marca modelo", tal como lo informa Android. */
@@ -98,9 +93,6 @@ fun parseReference(text: String): Double? {
 }
 
 fun round1(v: Double): Double = (v * 10).roundToLong() / 10.0
-
-// Las tres primeras columnas son las que lee `backend/app/domain/calibration_fit.py` (telefono, referencia_dba,
-// app_dba), así el archivo sirve directo para calcular el perfil. `app_dba` va SIN perfil, como pide el protocolo.
 
 val CSV_HEADER = listOf(
     "telefono", "referencia_dba", "app_dba", "app_mostrado_dba", "diferencia_db", "segundos",

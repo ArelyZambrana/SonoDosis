@@ -39,10 +39,7 @@ import com.arely.dosisruido.sensors.PocketSensors
 import com.arely.dosisruido.ui.MainActivity
 import java.util.UUID
 
-/**
- * Servicio en primer plano con tipo `microphone`: Android restringe el micrófono en segundo plano,
- * así que la medición de una jornada solo es posible con la notificación visible.
- */
+/** Servicio en primer plano con tipo `microphone` */
 class MeasurementService : Service() {
 
     private var capture: Capture? = null
@@ -87,8 +84,7 @@ class MeasurementService : Service() {
         notifier = AlertNotifier(this).also { it.ensureChannels() }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(getString(R.string.notif_midiendo)), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
 
-        // Con el perfil descargado para este modelo, la sesión se calibra (informe, RF02); sin perfil queda
-        // "sin calibrar" y con la incertidumbre supuesta. El perfil se fija al empezar: no cambia a mitad de jornada.
+        // Con el perfil descargado para este modelo, la sesión se calibra (informe, RF02)
         val profile = PrefsProfileStore(this).profile
         val s = if (profile != null) MeasurementSession(mic = profile.toMicProfile(), calibrated = true)
         else MeasurementSession(calibrated = false)
@@ -137,9 +133,7 @@ class MeasurementService : Service() {
         val detector = pocket?.detector
         for (block in m.push(buf, n)) {
             seconds++
-            // Mientras suena la alarma (y un instante después, por el eco) el micrófono oye al propio teléfono:
-            // ese bloque se descarta. No se suma a la dosis, al nivel ni al detalle por minuto; la jornada sigue
-            // abierta y la pantalla muestra "medición en pausa". Es lo mismo que pausar, solo que sin parar el micrófono.
+            // Mientras suena la alarma (y un instante después, por el eco) el micrófono oye al propio teléfono: ese bloque se descarta.
             if (Alarma.bloqueContaminado()) {
                 MeasurementBus.publish(
                     MeasurementBus.State(
@@ -170,8 +164,7 @@ class MeasurementService : Service() {
             }
             // Guardado periódico: si la app muere a mitad de jornada, lo medido hasta ahí no se pierde.
             if (seconds % CHECKPOINT_S == 0L) save(s, closed = false)
-            // Aviso al cruzar el 50 % y el 100 % (RF05). Si un bloque muy ruidoso cruza ambos a la vez,
-            // se avisa solo del más alto: dos avisos seguidos no aportan nada.
+            // Aviso al cruzar el 50 % y el 100 % (RF05).
             update.newAlerts.maxOrNull()?.let { notifier?.alert(it) }
             if (update.newAlerts.isNotEmpty()) {
                 alertas = alertas + alertasNuevas(jornadaUuid, System.currentTimeMillis(), update.newAlerts)
@@ -183,8 +176,7 @@ class MeasurementService : Service() {
     private fun save(s: MeasurementSession, closed: Boolean) {
         if (simulated) return // una prueba con tono generado no es una jornada real
         val entity = s.toEntity(jornadaUuid, startMs, System.currentTimeMillis(), closed, source)
-        // Detalle por minuto (solo local). Se escribe desde el último minuto guardado: ese se reescribe porque
-        // pudo seguir llenándose; así cada guardado cuesta unas pocas filas aunque la jornada dure 8 horas.
+        // Detalle por minuto (solo local).
         val points = timeline?.pointsSince(timelineSavedFrom).orEmpty()
         points.lastOrNull()?.let { timelineSavedFrom = it.minute }
         val puntos = points.map { it.toEntity(jornadaUuid) }
@@ -196,8 +188,7 @@ class MeasurementService : Service() {
             dao.guardar(entity)
             if (puntos.isNotEmpty()) db.puntos().guardar(puntos)
             if (alertasJornada.isNotEmpty()) db.alertas().guardar(alertasJornada)
-            // Al terminar la jornada se intenta enviar (solo si la persona se registró). Va después de
-            // guardar, para que la jornada recién cerrada ya esté en la lista de pendientes.
+            // Al terminar la jornada se intenta enviar (solo si la persona se registró).
             if (closed) SyncRunner.syncIfRegistered(app)
         }
     }

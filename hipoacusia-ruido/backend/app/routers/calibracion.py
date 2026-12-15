@@ -45,8 +45,7 @@ def _audit(db: Session, user: UsuarioWeb, entidad: str, entidad_id: int, accion:
 
 @router.get("/calibracion/perfil")
 def perfil_para_modelo(marca: str, modelo: str, db: Session = Depends(get_db)):
-    """La app pide el perfil de su modelo. Sin grupo o sin perfil vigente => `calibrado: false`:
-    la app marca la medición como "sin calibrar" y muestra un rango (informe, sec. 3.6)."""
+    """La app pide el perfil de su modelo."""
     m = db.scalar(select(ModeloTelefono).where(ModeloTelefono.marca.ilike(marca), ModeloTelefono.modelo.ilike(modelo)))
     perfil = None
     if m and m.grupo_id:
@@ -132,10 +131,7 @@ META_ERROR_DB = 2.0  # meta del informe (RNF01): error máximo de ±2 dB(A) fren
 
 @router.get("/admin/validacion")
 def validacion_por_modelo(db: Session = Depends(get_db), _: UsuarioWeb = Depends(require_admin)):
-    """RF10: corrección vigente y error medido de cada modelo (el del perfil de su grupo).
-
-    Solo muestra lo que se cargó: si no hay mediciones con sonómetro, `error_medido_db` es null y NO se estima.
-    `dentro_de_meta` es null mientras no haya un error medido."""
+    """RF10: corrección vigente y error medido de cada modelo (el del perfil de su grupo)."""
     grupos = {g.id: g.descripcion for g in db.scalars(select(GrupoMicrofono))}
     vigentes: dict[int, PerfilCalibracion] = {}
     anteriores: dict[int, int] = {}

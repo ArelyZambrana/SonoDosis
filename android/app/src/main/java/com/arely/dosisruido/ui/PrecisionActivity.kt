@@ -38,11 +38,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * Prueba de precisión: la persona pone un sonómetro junto al teléfono, escribe lo que marca, y la app guarda ese
- * valor junto a su propio promedio del mismo tramo. Mide por su cuenta (no es una jornada: no suma dosis ni se
- * envía). Todo queda en el teléfono y se exporta a CSV.
- */
+/** Prueba de precisión */
 class PrecisionActivity : AppCompatActivity() {
 
     private lateinit var tvPhone: TextView

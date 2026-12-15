@@ -19,10 +19,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * Detalle de una jornada (RF06): cifras del resumen y gráficos por minuto de nivel y de dosis acumulada.
- * Todo se lee del teléfono; el detalle por minuto nunca se envía al servidor.
- */
+/** Detalle de una jornada (RF06): cifras del resumen y gráficos por minuto de nivel y de dosis acumulada. */
 class DetailActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

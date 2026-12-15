@@ -29,10 +29,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-/**
- * Historial local de jornadas (RF06). Todo se lee del teléfono; no usa la red. Se ve como lista de jornadas o
- * resumido por día, semana o mes.
- */
+/** Historial local de jornadas (RF06). */
 class HistoryActivity : AppCompatActivity() {
 
     private val adapter = JornadaAdapter()

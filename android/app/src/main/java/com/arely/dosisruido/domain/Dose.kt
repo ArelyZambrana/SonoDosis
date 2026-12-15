@@ -4,14 +4,7 @@ import kotlin.math.log10
 import kotlin.math.min
 import kotlin.math.pow
 
-/*
- * Motor de dosis de ruido ocupacional. Es el equivalente en Kotlin de
- * backend/app/domain/dose.py y ambos deben pasar shared/test-vectors/dose_vectors.json.
- *
- * Es una ESTIMACIÓN con un teléfono, no una medición certificada. Toda salida lleva un rango
- * (bajo / central / alto) y un estado explícito. Los parámetros marcados PROVISIONAL son
- * hipótesis a medir en la calibración, no hechos confirmados.
- */
+/* Motor de dosis de ruido ocupacional. */
 
 data class Criterion(
     val name: String,
@@ -80,10 +73,7 @@ fun remainingHours(currentDosePct: Double, levelDba: Double, criterion: Criterio
     return remaining * criterion.permissibleHours(levelDba)
 }
 
-/**
- * Acumula dosis tramo a tramo (uso en tiempo real). `evaluate` usa esta misma clase, así que
- * el cálculo incremental y el de lote no pueden divergir.
- */
+/** Acumula dosis tramo a tramo (uso en tiempo real). */
 class DoseAccumulator(
     private val criterion: Criterion = NTS_002_17,
     private val mic: MicProfile = MicProfile(),
@@ -168,11 +158,7 @@ class AlertTracker(private val thresholdsPct: List<Double> = DEFAULT_THRESHOLDS_
     companion object {
         val DEFAULT_THRESHOLDS_PCT = listOf(50.0, 100.0)
 
-        /**
-         * Mayor umbral que la dosis ya alcanzó, o `null` si todavía no llegó al primero. Sirve para el
-         * aviso en pantalla, que depende del estado (no de un evento): al abrir la app a mitad de jornada
-         * debe verse, y en una jornada nueva debe desaparecer.
-         */
+        /** Mayor umbral que la dosis ya alcanzó, o `null` si todavía no llegó al primero. */
         fun highestReached(dosePct: Double, thresholdsPct: List<Double> = DEFAULT_THRESHOLDS_PCT): Double? =
             thresholdsPct.filter { dosePct >= it }.maxOrNull()
     }

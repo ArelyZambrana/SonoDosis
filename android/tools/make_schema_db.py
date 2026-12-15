@@ -1,13 +1,4 @@
-"""Crea una base SQLite como la dejaría la versión N de la app, a partir del esquema que exporta Room.
-
-Sirve para probar una migración de verdad: se instala la app nueva, se copia esta base a su carpeta de
-datos y se abre la app. Room ve la versión vieja y debe migrarla conservando las filas.
-
-    python tools/make_schema_db.py app/schemas/com.arely.dosisruido.data.AppDatabase/1.json salida.db --con-datos
-
-`--con-datos` agrega dos jornadas de ejemplo (una cerrada y una abierta) solo si el esquema es el de `jornada`
-de la versión 1; para versiones futuras hay que adaptar `insert_sample_rows`.
-"""
+"""Crea una base SQLite como la dejaría la versión N de la app, a partir del esquema que exporta Room."""
 
 import argparse
 import json

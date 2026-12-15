@@ -9,15 +9,7 @@ import java.time.temporal.TemporalAdjusters
 /** Cómo se agrupan las jornadas guardadas en el teléfono (RF06 / CU04). */
 enum class Periodo { DIA, SEMANA, MES }
 
-/**
- * Resumen de un día, una semana o un mes de jornadas. Todo se calcula en el teléfono a partir de los resúmenes
- * ya guardados: no hay red ni audio.
- *
- * - La dosis de un DÍA es la suma de las dosis de las jornadas de ese día (todo el ruido del día cuenta junto).
- * - En una semana o un mes se resumen esos días: dosis diaria promedio y la del día más alto.
- * - Las jornadas con datos insuficientes y las que siguen abiertas NO suman a la dosis (igual que el servidor);
- *   solo se cuentan aparte.
- */
+/** Resumen de un día, una semana o un mes de jornadas. */
 data class ResumenPeriodo(
     val periodo: Periodo,
     /** Primer día del período: el día mismo, el lunes de la semana o el día 1 del mes. */

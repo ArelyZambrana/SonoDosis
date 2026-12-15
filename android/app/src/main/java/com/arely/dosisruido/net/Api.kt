@@ -20,10 +20,7 @@ sealed interface ApiResult<out T> {
     data class Unreachable(val message: String) : ApiResult<Nothing>
 }
 
-/**
- * Datos del alta en el servidor. `shareWithOrganization` es un consentimiento aparte y explícito: solo con él el
- * servidor guarda `name` y la organización puede ver al trabajador por su nombre; sin él, el nombre ni se envía.
- */
+/** Datos del alta en el servidor. */
 data class Signup(
     val alias: String,
     val occupation: String, // el "puesto"
@@ -43,11 +40,7 @@ data class Signup(
     }
 }
 
-/**
- * ¿La dirección llegó a un servidor de SonoDosis? Sirve para probar una dirección antes de guardarla: cuenta como sí
- * una respuesta correcta o un error HTTP normal del servidor; no cuenta "sin conexión" ni una respuesta que no es
- * del servidor (código -1: no entendió el formato, por ejemplo otra página en esa dirección).
- */
+/** ¿La dirección llegó a un servidor de SonoDosis? */
 fun ApiResult<*>.llegoAlServidor(): Boolean = when (this) {
     is ApiResult.Ok -> true
     is ApiResult.Rejected -> code > 0
@@ -73,10 +66,7 @@ interface Api {
     fun fetchProfile(brand: String, model: String): ApiResult<ProfileLookup>
 }
 
-/**
- * Cliente HTTP mínimo con `HttpURLConnection`: sin dependencias extra. `abrir` decide por qué red sale la conexión;
- * en el celular se usa [paraTelefono], que va por el WiFi cuando el servidor es de la red local (ver [RedLocal]).
- */
+/** Cliente HTTP mínimo con `HttpURLConnection`: sin dependencias extra. */
 class HttpApi(baseUrl: String, private val abrir: (URL) -> HttpURLConnection = { it.openConnection() as HttpURLConnection }) : Api {
     private val base = baseUrl.trim().trimEnd('/')
 
@@ -159,10 +149,7 @@ class HttpApi(baseUrl: String, private val abrir: (URL) -> HttpURLConnection = {
     }
 }
 
-/**
- * Motivo en español de un fallo de red. Android describe estos errores en inglés ("failed to connect…"),
- * y ese texto se mostraba tal cual en pantalla.
- */
+/** Motivo en español de un fallo de red. */
 fun motivoSinConexion(e: IOException): String = when {
     e is java.net.MalformedURLException -> "la dirección no es válida"
     e is java.net.UnknownHostException -> "no se encontró esa dirección"

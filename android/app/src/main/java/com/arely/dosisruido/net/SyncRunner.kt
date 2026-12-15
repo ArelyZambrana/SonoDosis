@@ -11,10 +11,7 @@ object SyncRunner {
     val net = Executors.newSingleThreadExecutor { r -> Thread(r, "net-io") }
     private val main = Handler(Looper.getMainLooper())
 
-    /**
-     * Las alertas viajan con la jornada solo si la persona comparte sus datos con su organización; si no,
-     * se quedan en el teléfono. (El servidor también lo comprueba y descarta las de quien no comparte.)
-     */
+    /** Las alertas viajan con la jornada solo si la persona comparte sus datos con su organización; si no, se quedan en el teléfono. */
     private fun repository(app: Context, settings: SyncSettings): SyncRepository {
         val db = AppDatabase.get(app)
         val alertas: ((String) -> List<com.arely.dosisruido.data.AlertaEntity>)? =
@@ -46,10 +43,7 @@ object SyncRunner {
         }
     }
 
-    /**
-     * Borra la cuenta y las jornadas del servidor. Solo si sale bien se olvida la cuenta en el teléfono;
-     * si falla, la cuenta sigue y se puede reintentar.
-     */
+    /** Borra la cuenta y las jornadas del servidor. */
     fun deleteServerData(context: Context, onDone: (DeleteResult) -> Unit) {
         val app = context.applicationContext
         val settings = SyncSettings(app)
@@ -77,10 +71,7 @@ object SyncRunner {
         }
     }
 
-    /**
-     * Prueba una dirección de servidor antes de guardarla: pide el perfil de calibración de este teléfono, que es
-     * público y no cambia nada en el servidor. Entrega el resultado en el hilo principal.
-     */
+    /** Prueba una dirección de servidor antes de guardarla */
     fun probarServidor(context: Context, serverUrl: String, brand: String, model: String, onDone: (ApiResult<*>) -> Unit) {
         val app = context.applicationContext
         net.execute {

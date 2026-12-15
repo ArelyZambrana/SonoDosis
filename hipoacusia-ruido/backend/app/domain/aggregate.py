@@ -1,13 +1,4 @@
-"""Reportes agregados para organizaciones (sindicatos / empresas).
-
-Regla de diseño: la organización recibe estadísticas de grupo, nunca la dosis de una persona.
-Para que "agregado y anónimo" sea verdad y no solo una etiqueta, un grupo con menos de
-`min_group_size` trabajadores NO se publica (k-anonimato mínimo).
-
-Además, el reporte respeta la incertidumbre de la estimación: una jornada cuenta como
-"supera el límite" solo si incluso su cota baja lo supera; si solo la cota alta lo supera,
-es "posible".
-"""
+"""Reportes agregados para organizaciones (sindicatos / empresas)."""
 
 from __future__ import annotations
 
@@ -85,13 +76,7 @@ def partition_for_publication(
     min_group_size: int = DEFAULT_MIN_GROUP_SIZE,
     others_label: str = OTHERS_LABEL,
 ) -> dict[str, list[ShiftSummary]]:
-    """Agrupa por clave (p. ej. ocupación) sin que restar grupos publicados del total revele a otro.
-
-    Si solo se ocultara el grupo chico, "total - grupos publicados" daría sus cifras. Por eso los
-    grupos chicos se juntan en `OTHERS_LABEL`, y si ese conjunto sigue siendo menor que
-    `min_group_size` se le suma el grupo publicable más pequeño hasta alcanzarlo. Si no se logra
-    o todo termina en un solo grupo, no hay desglose (devuelve `{}`): el total ya lo cubre.
-    """
+    """Agrupa por clave (p. ej. ocupación) sin que restar grupos publicados del total revele a otro."""
 
     def size(shifts: list[ShiftSummary]) -> int:
         return len({s.worker_id for s in shifts})

@@ -3,12 +3,7 @@ package com.arely.dosisruido.net
 /** Resultado de revisar la dirección del servidor que escribió la persona. */
 enum class ServerUrlCheck { OK, MISSING_SCHEME, HTTP_NOT_ALLOWED }
 
-/**
- * Con `https://` se acepta cualquier servidor. Con `http://` (sin cifrar) solo si [allowLocalHttp] (versión de
- * pruebas) y la dirección es del propio equipo o de una red local: 10.x.x.x, 172.16–31.x.x, 192.168.x.x,
- * `localhost`. Así los celulares de prueba pueden usar el servidor de la laptop por WiFi, pero los datos no viajan
- * sin cifrar por internet.
- */
+/** Con `https://` se acepta cualquier servidor. */
 fun checkServerUrl(url: String, allowLocalHttp: Boolean): ServerUrlCheck {
     val u = url.trim()
     val lower = u.lowercase()

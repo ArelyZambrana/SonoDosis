@@ -7,14 +7,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
 
-/**
- * Lo que sale del teléfono por jornada. Es una lista cerrada de campos: solo el resumen que
- * acepta `POST /api/v1/sync/jornadas`. Nunca audio ni niveles segundo a segundo (RNF02), y
- * tampoco el alias ni la ocupación: eso va una sola vez, en el registro.
- *
- * `alertas` (50 % y 100 %) solo se agrega si la persona aceptó compartir sus datos con su organización;
- * quien llama decide eso (ver `SyncRunner`). Sin alertas, el envío queda exactamente como antes.
- */
+/** Lo que sale del teléfono por jornada. */
 fun JornadaEntity.toPayload(alertas: List<AlertaEntity> = emptyList()): JSONObject = JSONObject()
     .put("client_uuid", clientUuid)
     .put("inicio", Instant.ofEpochMilli(inicioMs).toString())

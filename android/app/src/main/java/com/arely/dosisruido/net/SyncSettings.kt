@@ -3,11 +3,7 @@ package com.arely.dosisruido.net
 import android.content.Context
 import com.arely.dosisruido.BuildConfig
 
-/**
- * Datos de la cuenta en el servidor. Enviar jornadas es opcional: mientras no haya registro,
- * nada sale del teléfono. El token vive en el almacenamiento privado de la app (sin copias de
- * seguridad, ver `allowBackup` en el manifiesto).
- */
+/** Datos de la cuenta en el servidor. */
 class SyncSettings(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("sync", Context.MODE_PRIVATE)
 
@@ -15,10 +11,7 @@ class SyncSettings(context: Context) {
         get() = prefs.getString("server_url", null) ?: BuildConfig.DEFAULT_SERVER_URL
         set(v) = prefs.edit().putString("server_url", v.trim()).apply()
 
-    /**
-     * Instante del último borrado en el servidor. Las jornadas que terminaron antes de esa fecha no están
-     * en el servidor aunque figuren como procesadas: el historial las muestra como "solo en este teléfono".
-     */
+    /** Instante del último borrado en el servidor. */
     var purgedBeforeMs: Long
         get() = prefs.getLong("purged_before_ms", 0L)
         set(v) = prefs.edit().putLong("purged_before_ms", v).apply()

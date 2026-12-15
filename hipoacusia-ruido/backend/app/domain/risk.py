@@ -1,16 +1,4 @@
-"""Nivel de riesgo de un trabajador a partir de sus jornadas (panel de empresas y sindicatos, RF08).
-
-El criterio es una PROPUESTA (hay que confirmarla con la docente): no sale de la norma, que solo define el
-límite de la dosis diaria. Se apoya en la mediana de las jornadas con datos suficientes del período, y respeta
-el rango de la estimación (cota baja y alta) en vez de fingir exactitud:
-
-- alto:   incluso la cota baja de la jornada típica llega al 100 % de la dosis.
-- medio:  la jornada típica llega al 50 % (valor central) o su cota alta llega al 100 %.
-- bajo:   el resto.
-- sin_datos: ninguna jornada con datos suficientes en el período.
-
-Es una estimación hecha con teléfonos, no una evaluación de cumplimiento legal.
-"""
+"""Nivel de riesgo de un trabajador a partir de sus jornadas (panel de empresas y sindicatos, RF08)."""
 
 from __future__ import annotations
 

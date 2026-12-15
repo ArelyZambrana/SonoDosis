@@ -8,13 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/**
- * Corre los vectores compartidos con el backend (shared/test-vectors/dose_vectors.json).
- * Si pasan aquí y en Python, ambos calculan lo mismo.
- *
- * Ubicación del archivo: variable de entorno DOSE_VECTORS_PATH, o se busca hacia arriba desde
- * la carpeta del módulo en `shared/test-vectors/` y `hipoacusia-ruido/shared/test-vectors/`.
- */
+/** Corre los vectores compartidos con el backend (shared/test-vectors/dose_vectors.json). */
 class DoseVectorsTest {
 
     private fun locate(): File {

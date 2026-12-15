@@ -1,13 +1,4 @@
-"""Cálculo de un perfil de calibración a partir de mediciones contra un sonómetro (informe, incremento 2).
-
-Procedimiento (ver docs/03-protocolo-calibracion.md): cada teléfono de un grupo mide, junto a un sonómetro
-de referencia, el mismo ruido estable a varios niveles. La app se usa SIN corrección (offset 0), así que
-`app_dba` es lo que el teléfono "cree" medir y `referencia_dba`, lo que el sonómetro midió.
-
-Este módulo NO decide nada por su cuenta: devuelve el perfil propuesto y las advertencias, y una persona
-lo revisa y lo carga (con auditoría, RF08). Los criterios de ajuste son una PROPUESTA a confirmar con la
-docente; están aquí, con nombre, para poder discutirlos y cambiarlos.
-"""
+"""Cálculo de un perfil de calibración a partir de mediciones contra un sonómetro (informe, incremento 2)."""
 
 from __future__ import annotations
 
@@ -17,7 +8,6 @@ import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# --- criterios de ajuste (PROPUESTOS, no vienen del informe) ---------------------------------------------
 MIN_LEVEL_DBA = 50.0  # por debajo, domina el ruido propio del micrófono y el ajuste lineal no vale
 SATURATION_TOLERANCE_DB = 3.0  # error (tras corregir) a partir del cual se considera que el micrófono saturó
 COVERAGE_K = 2.0  # factor de cobertura (~95 %) para convertir la dispersión en incertidumbre ±
@@ -87,9 +77,7 @@ def fit_profile(measurements: list[Measurement]) -> FitResult:
     for m in measurements:
         by_phone.setdefault(m.phone, []).append(m)
 
-    # 1) Saturación por teléfono: el primer nivel de referencia (de menor a mayor) donde, con el offset del
-    #    tramo anterior, el error supera la tolerancia. Se calcula iterando: el offset se estima con los puntos
-    #    "buenos" y luego se busca dónde deja de cumplirse.
+    # 1) Saturación por teléfono
     phone_offsets: dict[str, float] = {}
     phone_resid: list[float] = []  # desviaciones dentro de cada teléfono, tras su propio offset
     phone_sat: list[float] = []
@@ -128,16 +116,13 @@ def fit_profile(measurements: list[Measurement]) -> FitResult:
     s_within = math.sqrt(sum(r * r for r in phone_resid) / max(len(phone_resid) - len(offsets), 1)) if phone_resid else 0.0
     uncertainty = COVERAGE_K * math.sqrt(s_between**2 + s_within**2 + REFERENCE_UNCERTAINTY_DB**2)
 
-    # 3) Error máximo observado tras aplicar el offset DEL GRUPO (lo que sentiría un teléfono del grupo), solo en
-    #    el rango lineal: el nivel donde se detectó saturación ya no cuenta (ahí el error es la saturación misma).
     in_range = [
         m for ms in by_phone.values() for m in ms
         if MIN_LEVEL_DBA <= m.reference_dba < (min(phone_sat) if phone_sat else math.inf)
     ]
     error_medido = max((abs(m.app_dba + offset - m.reference_dba) for m in in_range), default=0.0)
 
-    # 4) Saturación: el menor nivel donde algún teléfono dejó de seguir al sonómetro. Si ninguno saturó, no se
-    #    puede afirmar nada por encima del nivel más alto probado.
+    # 4) Saturación: el menor nivel donde algún teléfono dejó de seguir al sonómetro.
     observed = bool(phone_sat)
     saturation = min(phone_sat) if observed else max_tested
     if not observed:

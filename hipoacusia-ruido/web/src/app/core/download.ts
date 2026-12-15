@@ -1,9 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 
-/**
- * Descarga un archivo de la API. Se hace con una llamada normal (que lleva el token) y no con un enlace
- * directo, porque un enlace no puede mandar la cabecera de autenticación.
- */
 export function descargar(http: HttpClient, url: string, params: Record<string, string>, fallback: string, onError: () => void): void {
   http.get(url, { params, observe: 'response', responseType: 'blob' }).subscribe({
     next: (resp) => {
