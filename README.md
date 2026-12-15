@@ -63,6 +63,10 @@ para ningún servidor real:
 APK de prueba: [SonoDosis-pruebas-v3.apk](https://github.com/ArelyZambrana/SonoDosis/releases/latest)
 (en la página, sección *Assets*).
 
+## Informe del proyecto
+
+El informe final (PDF) está en [hipoacusia-ruido/docs/Proyecto integrador II - Arely Zambrana.pdf](hipoacusia-ruido/docs/Proyecto%20integrador%20II%20-%20Arely%20Zambrana.pdf).
+
 ## Documentación
 
 Explicación sencilla del proyecto: [EXPLICACION.md](hipoacusia-ruido/EXPLICACION.md). Detalle técnico:

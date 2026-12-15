@@ -52,3 +52,6 @@ desktop.ini
 
 # Registros
 *.log
+
+# Informe en Word (versión vieja)
+hipoacusia-ruido/docs/*.docx
