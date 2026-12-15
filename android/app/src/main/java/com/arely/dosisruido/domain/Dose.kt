@@ -17,7 +17,7 @@ data class Criterion(
         criterionHours / 2.0.pow((levelDba - criterionDb) / exchangeDb)
 }
 
-/** NTS-002/17: 85 dB(A) en 8 h, tasa de intercambio 3 dB (informe, sec. 4.5). */
+/** NTS-002/17: 85 dB(A) en 8 h, tasa de intercambio 3 dB (informe, sec. 1.4.1). */
 val NTS_002_17 = Criterion("NTS-002/17", criterionDb = 85.0, exchangeDb = 3.0)
 
 /** Solo para comparar y probar el umbral inferior; no es la norma del proyecto. */

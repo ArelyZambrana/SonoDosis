@@ -21,7 +21,7 @@ class Criterion:
         return self.criterion_hours / 2 ** ((level_dba - self.criterion_db) / self.exchange_db)
 
 
-# NTS-002/17 (Ministerio de Trabajo, Bolivia): 85 dB(A) en 8 h, tasa de intercambio 3 dB (según el informe del proyecto, sec. 4.5).
+# NTS-002/17 (Ministerio de Trabajo, Bolivia): 85 dB(A) en 8 h, tasa de intercambio 3 dB (según el informe del proyecto, sec. 1.4.1).
 NTS_002_17 = Criterion("NTS-002/17", criterion_db=85.0, exchange_db=3.0)
 
 # Solo para comparar y para probar la lógica de umbral inferior; no es la norma del proyecto.
