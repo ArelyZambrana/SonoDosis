@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta verde grisácea de SonoDosis, igual que el panel web. Solo cambia colores, no la lógica. -->
+    <style name="Theme.DosisRuido" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sonodosis_verde_oscuro</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DCE5D6</item>
+        <item name="colorOnPrimaryContainer">#18200F</item>
+        <item name="colorSecondary">#66735F</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E2E8DD</item>
+        <item name="colorOnSecondaryContainer">#1E261B</item>
+        <item name="colorTertiary">@color/sonodosis_verde</item>
+        <item name="android:colorBackground">#F7F9F4</item>
+        <item name="colorSurface">#F7F9F4</item>
+        <item name="colorOnSurface">#1B1F19</item>
+        <item name="colorSurfaceVariant">#DFE4D9</item>
+        <item name="colorOnSurfaceVariant">#444C41</item>
+        <item name="colorOutline">#757D70</item>
+        <item name="colorOutlineVariant">#C4CCBD</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F1F4EE</item>
+        <item name="colorSurfaceContainer">#EBEFE7</item>
+        <item name="colorSurfaceContainerHigh">#E6E9E1</item>
+        <item name="colorSurfaceContainerHighest">#E0E4DB</item>
+        <!-- Hora y batería en oscuro, para que se vean sobre el fondo claro. -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

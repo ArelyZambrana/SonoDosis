@@ -1,0 +1,12 @@
+[project]
+name = "hipoacusia-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn[standard]", "sqlalchemy>=2", "pyjwt"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

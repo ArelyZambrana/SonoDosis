@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modo oscuro: el mismo verde, aclarado para leerse sobre fondo oscuro. -->
+    <style name="Theme.DosisRuido" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#B5C7AC</item>
+        <item name="colorOnPrimary">#213019</item>
+        <item name="colorPrimaryContainer">#3E4C38</item>
+        <item name="colorOnPrimaryContainer">#D1E3C7</item>
+        <item name="colorSecondary">#BCC8B5</item>
+        <item name="colorOnSecondary">#27321F</item>
+        <item name="colorSecondaryContainer">#3D4837</item>
+        <item name="colorOnSecondaryContainer">#D8E4D0</item>
+        <item name="colorTertiary">#A9BA9F</item>
+        <item name="android:colorBackground">#121510</item>
+        <item name="colorSurface">#121510</item>
+        <item name="colorOnSurface">#E2E4DC</item>
+        <item name="colorSurfaceVariant">#444C41</item>
+        <item name="colorOnSurfaceVariant">#C4CCBD</item>
+        <item name="colorOutline">#8E9688</item>
+        <item name="colorOutlineVariant">#444C41</item>
+        <item name="colorSurfaceContainerLowest">#0D0F0B</item>
+        <item name="colorSurfaceContainerLow">#1A1D18</item>
+        <item name="colorSurfaceContainer">#1E211C</item>
+        <item name="colorSurfaceContainerHigh">#282B26</item>
+        <item name="colorSurfaceContainerHighest">#33362F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

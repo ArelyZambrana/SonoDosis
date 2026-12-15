@@ -1,0 +1,54 @@
+# Bases de datos y sus copias
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.db.bak*
+*.bak
+*.bak-*
+
+# Secretos y claves
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+secrets.*
+local.properties
+
+# Dependencias y compilados
+node_modules/
+build/
+.gradle/
+.kotlin/
+dist/
+out-tsc/
+.angular/
+*.apk
+*.aab
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editores y herramientas locales
+.idea/
+*.iml
+.vscode/
+.claude/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Registros
+*.log

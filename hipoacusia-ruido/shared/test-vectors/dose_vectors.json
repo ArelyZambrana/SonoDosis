@@ -1,0 +1,88 @@
+{
+  "_comment": "Vectores de referencia calculados a mano. Los usan el backend (Python) y la app Android (Kotlin): si ambos pasan, ambos calculan lo mismo. Tolerancia absoluta en dosis (%) y dB.",
+  "tolerance": 0.01,
+  "cases": [
+    {
+      "name": "nts_85dBA_8h_es_100pct",
+      "criterion": "nts_002_17",
+      "segments": [{"duration_s": 28800, "level_dba": 85}],
+      "expected": {"status": "determined", "dose_pct_low": null, "dose_pct": 100.0, "dose_pct_high": null, "twa_db": 85.0}
+    },
+    {
+      "name": "nts_88dBA_4h_es_100pct",
+      "criterion": "nts_002_17",
+      "segments": [{"duration_s": 14400, "level_dba": 88}],
+      "expected": {"status": "determined", "dose_pct": 100.0, "twa_db": 85.0}
+    },
+    {
+      "name": "nts_91dBA_2h_es_100pct",
+      "criterion": "nts_002_17",
+      "segments": [{"duration_s": 7200, "level_dba": 91}],
+      "expected": {"status": "determined", "dose_pct": 100.0, "twa_db": 85.0}
+    },
+    {
+      "name": "nts_94dBA_1h_es_100pct_segun_tabla_2_del_informe",
+      "criterion": "nts_002_17",
+      "segments": [{"duration_s": 3600, "level_dba": 94}],
+      "expected": {"status": "determined", "dose_pct": 100.0, "twa_db": 85.0}
+    },
+    {
+      "name": "osha_pel_90dBA_8h_es_100pct",
+      "criterion": "osha_pel",
+      "segments": [{"duration_s": 28800, "level_dba": 90}],
+      "expected": {"status": "determined", "dose_pct": 100.0, "twa_db": 90.0}
+    },
+    {
+      "name": "osha_pel_95dBA_4h_es_100pct",
+      "criterion": "osha_pel",
+      "segments": [{"duration_s": 14400, "level_dba": 95}],
+      "expected": {"status": "determined", "dose_pct": 100.0, "twa_db": 90.0}
+    },
+    {
+      "name": "osha_bajo_umbral_no_acumula",
+      "criterion": "osha_pel",
+      "segments": [{"duration_s": 28800, "level_dba": 79}],
+      "expected": {"status": "determined", "dose_pct": 0.0, "twa_db": null}
+    },
+    {
+      "name": "nts_mezcla_2h_85_mas_2h_88",
+      "criterion": "nts_002_17",
+      "segments": [
+        {"duration_s": 7200, "level_dba": 85},
+        {"duration_s": 7200, "level_dba": 88}
+      ],
+      "expected": {"status": "determined", "dose_pct": 75.0}
+    },
+    {
+      "name": "cobertura_50pct_es_datos_insuficientes",
+      "criterion": "nts_002_17",
+      "expected_duration_s": 28800,
+      "segments": [
+        {"duration_s": 14400, "level_dba": 85},
+        {"duration_s": 14400, "level_dba": null}
+      ],
+      "expected": {"status": "insufficient_data", "dose_pct": 50.0, "twa_db": 82.0, "coverage": 0.5}
+    },
+    {
+      "name": "bolsillo_amplia_cota_alta",
+      "criterion": "nts_002_17",
+      "mic": {"offset_db": 0, "uncertainty_db": 0},
+      "segments": [{"duration_s": 3600, "level_dba": 85, "flags": ["in_pocket"]}],
+      "expected": {"status": "determined", "dose_pct_low": 12.5, "dose_pct": 12.5, "dose_pct_high": 125.9921, "n_pocket_segments": 1}
+    },
+    {
+      "name": "grupo_microfono_offset_e_incertidumbre",
+      "criterion": "nts_002_17",
+      "mic": {"offset_db": 2, "uncertainty_db": 3},
+      "segments": [{"duration_s": 3600, "level_dba": 83}],
+      "expected": {"status": "determined", "dose_pct_low": 6.25, "dose_pct": 12.5, "dose_pct_high": 25.0}
+    },
+    {
+      "name": "saturacion_solo_cota_inferior",
+      "criterion": "nts_002_17",
+      "mic": {"offset_db": 0, "uncertainty_db": 0, "saturation_db": 100},
+      "segments": [{"duration_s": 3600, "level_dba": 100}],
+      "expected": {"status": "determined", "dose_pct_low": 400.0, "dose_pct": 400.0, "dose_pct_high": 4031.7438, "n_saturated_segments": 1}
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "3db299f3c8944cc1dde28a5343741927",
+    "entities": [
+      {
+        "tableName": "jornada",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`clientUuid` TEXT NOT NULL, `inicioMs` INTEGER NOT NULL, `finMs` INTEGER NOT NULL, `cerrada` INTEGER NOT NULL, `laeqDb` REAL, `maxDb` REAL, `dosisLow` REAL NOT NULL, `dosis` REAL NOT NULL, `dosisHigh` REAL NOT NULL, `twaDb` REAL, `estado` TEXT NOT NULL, `cobertura` REAL NOT NULL, `nBolsillo` INTEGER NOT NULL, `sinCalibrar` INTEGER NOT NULL, `fuente` TEXT NOT NULL, `sincronizada` INTEGER NOT NULL, PRIMARY KEY(`clientUuid`))",
+        "fields": [
+          {
+            "fieldPath": "clientUuid",
+            "columnName": "clientUuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inicioMs",
+            "columnName": "inicioMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finMs",
+            "columnName": "finMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cerrada",
+            "columnName": "cerrada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "laeqDb",
+            "columnName": "laeqDb",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "maxDb",
+            "columnName": "maxDb",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "dosisLow",
+            "columnName": "dosisLow",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosis",
+            "columnName": "dosis",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosisHigh",
+            "columnName": "dosisHigh",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "twaDb",
+            "columnName": "twaDb",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cobertura",
+            "columnName": "cobertura",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nBolsillo",
+            "columnName": "nBolsillo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sinCalibrar",
+            "columnName": "sinCalibrar",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fuente",
+            "columnName": "fuente",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sincronizada",
+            "columnName": "sincronizada",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "clientUuid"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3db299f3c8944cc1dde28a5343741927')"
+    ]
+  }
+}

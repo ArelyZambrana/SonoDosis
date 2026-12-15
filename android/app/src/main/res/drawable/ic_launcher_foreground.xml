@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de SonoDosis: una oreja con ondas de sonido. Mismo dibujo que web/public/logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Reducido al 80 % para quedar dentro de la zona segura del ícono adaptable. -->
+    <group android:scaleX="0.8" android:scaleY="0.8" android:pivotX="54" android:pivotY="54">
+    <group android:translateX="-4">
+        <path android:fillColor="#00000000" android:strokeColor="@color/sonodosis_verde" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M36,80 C42,84 49,80 51,73 C53,67 55,63 59,59 C64,54 67,49 67,41 C67,29 58,21 47,21 C36,21 27,29 27,41" />
+        <path android:fillColor="#00000000" android:strokeColor="@color/sonodosis_verde" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M37,41 C37,35 41,31 47,31 C53,31 57,36 57,41 C57,46 53,49 50,51 C47,53 46,57 46,60" />
+        <path android:fillColor="#00000000" android:strokeColor="@color/sonodosis_verde" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M76,35 C80,41 80,49 76,55" />
+        <path android:fillColor="#00000000" android:strokeColor="@color/sonodosis_verde" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M85,28 C91,38 91,52 85,62" />
+    </group>
+    </group>
+</vector>

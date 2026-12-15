@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion del video</title>
+<style>
+  :root {
+    --fondo: #ffffff;
+    --texto: #111111;
+    --suave: #6b6b6b;
+    --linea: #d9d9d9;
+    --accion-fondo: #fff3c4;
+    --accion-borde: #e0b400;
+    --accion-texto: #4a3b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #111111;
+      --texto: #f2f2f2;
+      --suave: #a0a0a0;
+      --linea: #333333;
+      --accion-fondo: #3a3000;
+      --accion-borde: #b38f00;
+      --accion-texto: #ffe48a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.55;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 20px 16px 80px; }
+  .aviso { font-size: 18px; color: var(--suave); margin: 0 0 24px; }
+  .num { font-size: 15px; color: var(--suave); letter-spacing: .04em; margin: 0 0 8px; }
+  section { padding: 28px 0; border-top: 2px solid var(--linea); }
+  p.dice { margin: 0 0 18px; }
+  .haz {
+    background: var(--accion-fondo);
+    border-left: 6px solid var(--accion-borde);
+    color: var(--accion-texto);
+    font-size: 18px;
+    line-height: 1.45;
+    padding: 10px 12px;
+    margin: 0 0 18px;
+    border-radius: 6px;
+  }
+  .haz b { display: block; font-size: 13px; letter-spacing: .05em; margin-bottom: 2px; }
+  .antes { font-size: 18px; margin: 0 0 24px; }
+  .antes li { margin-bottom: 4px; }
+  @media print {
+    @page { size: 100mm 178mm; margin: 5mm; }
+    main { padding: 0; }
+    p, .haz { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<p class="aviso">Lee solo el texto grande. Los cuadros amarillos son para ti: dicen qué tocar y no se leen en voz alta.</p>
+
+<div class="haz antes">
+  <b>ANTES DE GRABAR (NO SE LEE)</b>
+  <ul>
+    <li>Servidor y panel encendidos en la laptop.</li>
+    <li>Emulador con la app abierta. En "Enviar al servidor", dirección: http://10.0.2.2:8000</li>
+    <li>Historial vacío (Historial, Borrar historial).</li>
+    <li>Emulador a la derecha, navegador a la izquierda, grabando toda la pantalla.</li>
+  </ul>
+</div>
+
+<section>
+  <p class="num">1 de 15</p>
+  <p class="dice">Hola, soy Arely Zambrana. El ruido fuerte en el trabajo, todos los días, puede dañar el oído de una persona hasta dejarla sorda.</p>
+  <p class="dice">Mi proyecto ayuda a evitarlo. Es una app de celular que mide cuánto ruido recibe un trabajador durante su jornada, y le avisa cuando ya recibió demasiado. Usa como guía una norma boliviana que dice cuánto ruido se puede soportar sin dañar el oído.</p>
+  <p class="dice">Un aviso: grabo con un celular virtual dentro de la laptop, que no oye ruido de verdad. Por eso usaré un ruido de prueba. Medir con ruido real queda pendiente.</p>
+</section>
+
+<section>
+  <p class="num">2 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Muestra la pantalla principal de la app.</div>
+  <p class="dice">El sistema tiene tres partes.</p>
+  <p class="dice">Primero, esta app, que usa el trabajador en su celular.</p>
+  <p class="dice">Segundo, un servidor: la computadora central donde se guardan los resultados que el trabajador decide enviar.</p>
+  <p class="dice">Y tercero, una página web, para que el sindicato o la empresa vean cómo está el ruido en su grupo.</p>
+  <p class="dice">Empiezo por la app.</p>
+</section>
+
+<section>
+  <p class="num">3 de 15</p>
+  <p class="dice">Antes de mostrarla, tres ideas de cómo la diseñé.</p>
+  <p class="dice">Una: la app nunca guarda ni envía el sonido. Solo calcula cuánto ruido hay y lo descarta.</p>
+  <p class="dice">Dos: funciona sin internet. Todo se guarda en el celular, y se envía después, si el trabajador quiere.</p>
+  <p class="dice">Tres: la privacidad. El trabajador decide si comparte su nombre, y un grupo pequeño no se muestra, para no identificar a nadie.</p>
+</section>
+
+<section>
+  <p class="num">4 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Mantén pulsado el botón Iniciar jornada, unos 2 segundos.</div>
+  <p class="dice">Aquí el trabajador empieza su jornada y la app empieza a medir. Como no hay ruido real, uso uno de prueba, bien fuerte.</p>
+  <p class="dice">Se ve el ruido de este momento, cuánto del ruido permitido en el día ya recibió, que la app llama dosis, y cuánto tiempo puede seguir así.</p>
+  <div class="haz"><b>HAZ ESTO</b>Espera unos 30 segundos. Cuando llegue el aviso, baja la barra de notificaciones para mostrarlo.</div>
+  <p class="dice">Cuando llega a la mitad de lo permitido, la app avisa con vibración y una notificación. Y avisa otra vez al llegar al límite.</p>
+  <div class="haz"><b>HAZ ESTO</b>Pulsa Terminar jornada.</div>
+  <p class="dice">Esta prueba no se guarda.</p>
+</section>
+
+<section>
+  <p class="num">5 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Pulsa Iniciar jornada con un toque corto. Espera 35 segundos o más y pulsa Terminar jornada. Si dura menos de 30 segundos, no se guarda.</div>
+  <p class="dice">Ahora una jornada normal. La app no graba el sonido: solo calcula cuánto ruido hay y lo descarta.</p>
+  <p class="dice">Marca muy poco porque aquí hay silencio. En un celular real, sube con el ruido.</p>
+</section>
+
+<section>
+  <p class="num">6 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Pulsa Historial. Después toca Día, Semana y Mes.</div>
+  <p class="dice">Aquí queda guardado el historial de jornadas, en el celular, sin necesitar internet. Se puede ver por día, por semana o por mes.</p>
+</section>
+
+<section>
+  <p class="num">7 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Vuelve a la pantalla principal y pulsa Enviar al servidor. Escribe un alias inventado. Puesto: chofer. Turno: Mañana. Código: DEMO-CHOFERES. Marca la casilla de compartir mi nombre, escribe tu nombre y pulsa Registrarme y enviar.</div>
+  <p class="dice">Ahora el trabajador puede, si quiere, compartir sus resultados con su sindicato o empresa. Es voluntario.</p>
+  <p class="dice">Si no marca la casilla de su nombre, sus datos se suman al grupo, pero sin nombre.</p>
+</section>
+
+<section>
+  <p class="num">8 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Pulsa Sincronizar ahora. Luego abre Historial: debe decir "Enviada al servidor".</div>
+  <p class="dice">La jornada ya viajó al servidor. Solo se envía un resumen, nunca el sonido.</p>
+  <p class="dice">Un pendiente: este envío todavía no va protegido con cifrado, como pide mi informe.</p>
+</section>
+
+<section>
+  <p class="num">9 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Cambia al navegador, a la página. Escribe una contraseña incorrecta y entra. Después entra bien: sindicato@demo.local y la contraseña demo-sindicato-1234.</div>
+  <p class="dice">Ahora la página web, para el sindicato o la empresa. Pide usuario y contraseña, y rechaza la incorrecta. Cada organización ve solo lo suyo.</p>
+</section>
+
+<section>
+  <p class="num">10 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Abre Reporte del grupo.</div>
+  <p class="dice">Este es el resumen del grupo: cómo está el ruido por puesto y por turno. La franja roja avisa que son datos de prueba, y las personas de ejemplo son inventadas.</p>
+  <p class="dice">Si el grupo tiene menos de 5 personas, no se muestra, para no identificar a nadie.</p>
+</section>
+
+<section>
+  <p class="num">11 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Abre Trabajadores. Busca la fila con el nombre que escribiste.</div>
+  <p class="dice">Esta es la lista de quienes aceptaron compartir su nombre, con su nivel de riesgo. Los que dicen "Prueba" son inventados.</p>
+  <p class="dice">La única real es la mía, y sale con riesgo bajo porque no hubo ruido.</p>
+</section>
+
+<section>
+  <p class="num">12 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>En el emulador: Enviar al servidor, Dejar de compartir mi nombre. En la página, pulsa Actualizar.</div>
+  <p class="dice">El trabajador puede arrepentirse. Retiro mi permiso, y mi nombre desaparece de la lista. Mi jornada sigue sumando en el grupo, pero sin nombre.</p>
+</section>
+
+<section>
+  <p class="num">13 de 15</p>
+  <div class="haz"><b>HAZ ESTO</b>Pulsa Descargar CSV y ábrelo. Después Imprimir o guardar como PDF. Luego cierra sesión y entra con admin@demo.local y la contraseña demo-admin-1234. Abre Administración y baja hasta Resultados de validación.</div>
+  <p class="dice">Los reportes se pueden descargar en Excel y en PDF.</p>
+  <p class="dice">Y este es el administrador. No todos los celulares miden igual, y aquí se ajusta la precisión de cada modelo. Cada cambio queda registrado.</p>
+  <p class="dice">La tabla de resultados está vacía, porque todavía no tengo mediciones con un medidor de ruido profesional. No voy a inventar números.</p>
+</section>
+
+<section>
+  <p class="num">14 de 15</p>
+  <p class="dice">Sobre las pruebas. El proyecto tiene pruebas automáticas que revisan los cálculos, y todas pasan: 71 de la app, 84 del servidor y 4 de la página web.</p>
+  <p class="dice">Además probé todo el recorrido en el celular virtual: medir, avisar, guardar, enviar, y verlo en la página.</p>
+  <p class="dice">Lo que todavía no está probado: la app en un celular real, qué tan exacta es comparada con un medidor profesional, cuánta batería gasta en una jornada completa, y su uso con trabajadores de verdad.</p>
+</section>
+
+<section>
+  <p class="num">15 de 15</p>
+  <p class="dice">En resumen, ya funciona medir, avisar, guardar el historial, enviar con permiso del trabajador, y mostrarle el resumen al sindicato.</p>
+  <p class="dice">Falta probar con un celular real y con ruido de verdad, comparar con un medidor profesional para saber qué tan exacta es la app, y proteger el envío. Gracias.</p>
+</section>
+
+</main>
+</body>
+</html>

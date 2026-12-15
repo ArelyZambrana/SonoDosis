@@ -1,0 +1,50 @@
+:root {
+  /* Paleta de SonoDosis, la misma de la app: verde grisáceo. #7A8B74 es el color del logo (--marca); para
+     botones y enlaces se usa un tono más oscuro (--accent) para que el texto se lea bien (contraste 6:1). */
+  --marca: #7a8b74;
+  --bg: #f4f6f2; --panel: #ffffff; --text: #1b1f19; --muted: #5a6455; --line: #dbe1d6;
+  --accent: #56664f; --on-accent: #ffffff; --accent-suave: #e2e9dd;
+  --ok: #2f9e6b; --warn: #e0a100; --bad: #d64545;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --marca: #a9ba9f; --bg: #121510; --panel: #1a1d18; --text: #e2e4dc; --muted: #a9b2a3; --line: #2e3429; --accent: #b5c7ac; --on-accent: #1b2614; --accent-suave: #2b3427; --ok: #4cc38a; --warn: #f0b429; --bad: #ff6b6b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .75rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.card h2:first-child { margin-top: 0; }
+.narrow { max-width: 26rem; margin: 3rem auto; }
+.muted { color: var(--muted); }
+.error { color: var(--bad); }
+.notice { background: color-mix(in srgb, var(--warn) 15%, transparent); border-left: 3px solid var(--warn); padding: .5rem .75rem; border-radius: .25rem; }
+label { display: grid; gap: .25rem; font-size: .9rem; color: var(--muted); margin-bottom: .75rem; }
+label.inline { display: inline-grid; margin: 0; }
+input, select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: var(--text); }
+button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: .4rem; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.link { background: none; color: var(--muted); padding: .25rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filters { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; }
+.filters label { margin: 0; }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; align-items: end; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+code { font-size: .9em; }
+button.secundario { background: none; border: 1px solid var(--accent); color: var(--accent); }
+a { color: var(--accent); }
+h1 { color: var(--accent); }
+
+/* Reportes impresos o guardados como PDF: sin menús ni controles, en blanco y negro legible. */
+@media print {
+  :root { --bg: #fff; --panel: #fff; --text: #000; --muted: #333; --line: #999; }
+  .bar, .sin-imprimir, .filters { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .card { break-inside: avoid; border-color: #999; }
+  a { color: inherit; text-decoration: none; }
+}
